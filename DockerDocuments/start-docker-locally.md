@@ -35,7 +35,24 @@ docker build -t myflask .
 cmd
 
 ```
+
+docker run --env-file <env> -p <host_port>:<container_port> myflask
 docker run --env-file <env> -p 8080:8080 myflask
+```
+
+### Check what is running in what port in docker
+
+```sudo lsof -nP -iTCP:5000 -sTCP:LISTEN
+
+```
+
+```
+docker ps --format "table {{.ID}}\t{{.Names}}\t{{.Ports}}"
+# or filter
+docker ps | grep 0.0.0.0:5000
+# stop/remove if needed
+docker stop <container_id>; docker rm <container_id>
+
 ```
 
 ### Docker build and push to gcr
