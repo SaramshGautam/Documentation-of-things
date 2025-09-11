@@ -42,7 +42,8 @@ docker run --env-file <env> -p 8080:8080 myflask
 
 ### Check what is running in what port in docker
 
-```sudo lsof -nP -iTCP:5000 -sTCP:LISTEN
+```
+sudo lsof -nP -iTCP:5000 -sTCP:LISTEN
 
 ```
 
