@@ -37,7 +37,28 @@ cmd
 ```
 
 docker run --env-file <env> -p <host_port>:<container_port> myflask
-docker run --env-file <env> -p 8080:8080 myflask
+docker run --env-file <env> -p 8080:8080 --name myflask1 myflask
+```
+
+### Does the container exist / what’s its status?
+
+```
+# Show all containers (running + stopped)
+docker ps -a
+
+# Filter by name
+docker ps -a --filter name=myflask1
+
+# Just the status (exits non-zero if it doesn’t exist)
+docker inspect --format '{{.State.Status}}' myflask1
+
+```
+
+### Gentle stop/remove instead of force
+
+```
+docker stop myflask1 # graceful stop
+docker rm myflask1 # remove after stopped
 ```
 
 ### Check what is running in what port in docker
