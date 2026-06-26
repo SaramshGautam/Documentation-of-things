@@ -6,7 +6,13 @@
 gcloud auth login
 ```
 
-## 2. Set Your Project
+## 2.1. Check you current project
+
+```bash
+gcloud config list
+```
+
+## 2.2. Set Your Project
 
 ```bash
 gcloud config set project YOUR_PROJECT_ID
@@ -18,7 +24,16 @@ List projects:
 gcloud projects list
 ```
 
-## 3. Enable Required APIs
+## 3. Helpers
+
+remove local images
+
+```bash
+docker system prune -af
+docker builder prune -af
+```
+
+Enable Required APIs
 
 ```bash
 gcloud services enable run.googleapis.com

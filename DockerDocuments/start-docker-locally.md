@@ -82,7 +82,10 @@ docker stop <container_id>; docker rm <container_id>
 cmd
 
 ```
+docker buildx build --platform=linux/amd64 -t gcr.io/<project-name>/flask-app .
 docker buildx build --platform=linux/amd64 -t gcr.io/be1251/flask-app .
+
+docker push gcr.io/<project-name>/flask-app
 docker push gcr.io/be1251/flask-app
 ```
 
